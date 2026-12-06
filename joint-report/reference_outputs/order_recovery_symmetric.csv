@@ -1,0 +1,5 @@
+NTrials,P_CorrectOrdering_Raw,P_CorrectOrdering_MM
+200,0.837,0.803
+400,0.966,0.952
+800,0.999,0.999
+1600,1,1

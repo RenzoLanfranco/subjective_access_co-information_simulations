@@ -1,0 +1,111 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "seed": 20261205,
+  "confidence_noise_sd": 0.75,
+  "clarity_noise_sd": 0.5,
+  "initial_strength": 0.75,
+  "scenarios": {
+    "primary": {
+      "clarity_levels": 4,
+      "late_strength": 0.9,
+      "max_absolute_pmf_quadrature_difference": 7.30371783885797e-10,
+      "max_absolute_confidence_cut_difference": 4.5361048250924796e-10,
+      "max_absolute_clarity_cut_difference": 0.0,
+      "clarity_thresholds": [
+        0.3747684092169834,
+        0.9274826423668969,
+        1.57181531223074
+      ],
+      "log_odds_given_clarity": [
+        0.5403386303664862,
+        0.9459972668189218,
+        1.4948171212058334,
+        2.5049731636125236
+      ],
+      "confidence_thresholds": {
+        "clarity_rating": [
+          0.6185434881084007,
+          1.3154342693749754,
+          2.096234012515481
+        ],
+        "shared_early": [
+          0.5621526138250488,
+          1.3912239635502033,
+          2.3577229683459677
+        ],
+        "early_and_late": [
+          0.4371451801446824,
+          1.4350529892553254,
+          2.50543608351137
+        ]
+      }
+    },
+    "two_clarity_levels": {
+      "clarity_levels": 2,
+      "late_strength": 0.9,
+      "max_absolute_pmf_quadrature_difference": 7.337024043874152e-10,
+      "max_absolute_confidence_cut_difference": 4.5361048250924796e-10,
+      "max_absolute_clarity_cut_difference": 0.0,
+      "clarity_thresholds": [
+        0.9274826423668969
+      ],
+      "log_odds_given_clarity": [
+        0.7359077029369832,
+        1.906673390367967
+      ],
+      "confidence_thresholds": {
+        "clarity_rating": [
+          0.6480034904578247,
+          1.3212905466522784,
+          1.9945776028467321
+        ],
+        "shared_early": [
+          0.5621526138250488,
+          1.3912239635502033,
+          2.3577229683459677
+        ],
+        "early_and_late": [
+          0.4371451801446824,
+          1.4350529892553254,
+          2.50543608351137
+        ]
+      }
+    },
+    "weaker_late_sample": {
+      "clarity_levels": 4,
+      "late_strength": 0.45,
+      "max_absolute_pmf_quadrature_difference": 6.144390551909851e-14,
+      "max_absolute_confidence_cut_difference": 5.684341886080801e-13,
+      "max_absolute_clarity_cut_difference": 0.0,
+      "clarity_thresholds": [
+        0.3747684092169834,
+        0.9274826423668969,
+        1.57181531223074
+      ],
+      "log_odds_given_clarity": [
+        0.5403386303664862,
+        0.9459972668189218,
+        1.4948171212058334,
+        2.5049731636125236
+      ],
+      "confidence_thresholds": {
+        "clarity_rating": [
+          0.6185434881084007,
+          1.3154342693749754,
+          2.096234012515481
+        ],
+        "shared_early": [
+          0.5621526138250488,
+          1.3912239635502033,
+          2.3577229683459677
+        ],
+        "early_and_late": [
+          0.5244053383026426,
+          1.406325663159862,
+          2.4062658015159855
+        ]
+      }
+    }
+  }
+}

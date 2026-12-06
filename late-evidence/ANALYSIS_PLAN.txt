@@ -1,0 +1,99 @@
+Late evidence and confidence after a clarity report
+Analysis plan recorded before running the new simulation on 5 December 2026
+
+Question
+Can the proposed experiment distinguish confidence based on the recorded
+clarity rating, confidence based on the original evidence, and confidence
+that also uses a second sample? Keep the original re-pairing study as a
+separate proof of principle. This study generates the reports from specified
+rules and uses independent trials in the two late-evidence conditions.
+
+Observer and experiment
+Draw S from −1 and +1 with equal probability. Early evidence X has unit
+variance and mean 0.75S. The decision D is the sign of X, and K indicates
+whether D equals S. Generate clarity by binning |X| plus independent
+Gaussian noise of standard deviation 0.50. Use quartiles for four clarity
+levels and the median for two levels. This matches the early observer in
+the original simulation for the four-level case.
+
+After the decision and clarity rating, assign half of the trials to each
+condition at the fixed initial stimulus strength. The late sample Y has
+unit-variance Gaussian noise. Its mean is νS in informative trials and νT
+in control trials, where T is an independent equiprobable direction. The
+condition is unannounced. The observer knows the 50:50 mixture.
+
+Confidence rules
+1. Clarity-rating readout. Use logit P(K=1 | observed clarity rating) as
+   the confidence score. This is the score available to an observer who
+   treats that rating as the sole input. Add independent response noise.
+2. Shared early evidence. Use the original evidence to form the log odds
+   that the decision was correct, 1.5|X|. Add the same response noise.
+   The clarity scale and noise can leave residual correctness information.
+3. Early and late evidence. Add the late sample's log likelihood ratio
+   for the chosen direction to the same early score, and add the same
+   response noise. Use the mixture likelihood on every trial so the rule
+   is blind to the actual assignment. If v = DY and q = exp(2νv), the
+   added log odds are log[(0.75q + 0.25)/(0.25q + 0.75)].
+
+In all rules the independent confidence response noise is Gaussian with
+standard deviation 0.75 on the log-odds scale, equivalent to 0.50 on the
+early evidence scale in Rule 2. Use four confidence categories with
+rule-specific cut-points at the control-distribution quartiles. Freeze
+those cut-points across the two conditions. All parameters are illustrative
+and were set without fitting human data.
+
+Scenarios and primary quantity
+Primary scenario: four clarity categories and late strength ν = 0.90.
+Sensitivity checks: two clarity categories with ν = 0.90, and four clarity
+categories with weaker late strength ν = 0.45. No additional parameter grid
+is planned. At the single fixed initial strength, the primary contrast is
+the informative-minus-control difference in I(K;C|A), in bits. Summarise
+I(K;A), I(K;C), co-information and separate type-2 ROC areas alongside it
+at the population level. Those summaries can also change when late
+evidence is informative.
+
+Population probabilities and finite trials
+Calculate the probabilities of the K × A × C cells by numerical integration
+of the specified Gaussian model. Use Gauss–Legendre quadrature on |X| from
+0 to 10 and Gauss–Hermite quadrature for the late Gaussian noise. Compare
+the result at 96 × 48 nodes with 192 × 96 nodes. Require probability-table
+and cut-point agreement within 1e-8, report the discrepancy, and use the
+finer calculation for simulation. Check that the (K,A) probabilities are
+the same across rules and conditions. Check the known zero contrasts for
+Rules 1 and 2, the conditional independence in Rule 1, and that CMI computed
+from entropies agrees with a direct calculation from joint probabilities.
+
+Draw independent multinomial samples of 200, 400, 800 and 1,600 trials per
+condition, per observer at this one stimulus strength. Use 3,000
+repetitions per setting and seed 20261205. Report the mean, bias, central
+95% sampling interval, and proportion of positive contrasts for the
+plug-in and Miller–Madow estimates. These intervals describe repeated
+estimates and the positive proportion describes their sign.
+
+For the primary scenario, use the first 1,000 repetitions at each trial
+count to check two one-sided tests at α = .05, with 399 random draws per
+test. The primary randomisation test recomputes the plug-in contrast after
+reassigning condition labels, keeping the planned equal group sizes, under
+the sharp null that assignment changes no confidence response. The
+secondary test checks conditional independence in the control condition
+by shuffling correctness within observed clarity levels and keeping their
+rating and correctness margins fixed. Use (1 + number of randomised
+statistics at least as large as observed)/(1 + 399), counting numerical
+ties at absolute tolerance 1e-12. Report rejection rates as marginal
+operating characteristics and 95% Wilson intervals for the Monte Carlo
+proportions. The two tests are not a combined model-selection procedure.
+
+Interpretation
+Rule 1 has zero conditional information. Rule 2 can have positive
+conditional information with zero population condition difference.
+Rule 3 is assessed through the direction and size of the contrast and
+its finite-sample recovery. Report all planned scenarios, including
+overlapping patterns. Inference is for the simulated observer at one
+stimulus strength. Participant variability and allocation across multiple
+strengths would require separate checks before setting a study size.
+
+Context
+Fleming, van der Putten and Daw (2018), https://doi.org/10.1038/s41593-018-0104-6,
+provides a precedent for the late-motion paradigm and updating a confidence
+score with late log odds. These rules are illustrative observers for the
+proposed design.
